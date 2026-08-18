@@ -46,8 +46,10 @@ public class KeepStateNavigator extends FragmentNavigator {
         if (fragment == null) {
             String className = destination.getClassName();
             fragment = manager.getFragmentFactory().instantiate(context.getClassLoader(), className);
+            fragment.setArguments(args);
             transaction.add(containerId, fragment, tag);
         } else {
+            fragment.setArguments(args);
 //            transaction.attach(fragment);
             transaction.show(fragment);
         }
